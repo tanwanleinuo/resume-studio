@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "启动简历工坊",
+      "type": "shell",
+      "command": "npm.cmd run dev -- --port 5173 --strictPort",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "检查代码类型",
+      "type": "shell", "command": "npm.cmd run typecheck",
+      "options": { "cwd": "${workspaceFolder}" }, "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "构建发布文件",
+      "type": "shell", "command": "npm.cmd run build",
+      "options": { "cwd": "${workspaceFolder}" }, "problemMatcher": ["$tsc"],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "运行核心测试",
+      "type": "shell", "command": "npm.cmd test",
+      "options": { "cwd": "${workspaceFolder}" }, "problemMatcher": [], "group": "test"
+    },
+    {
+      "label": "运行浏览器测试",
+      "type": "shell", "command": "npm.cmd run test:e2e",
+      "options": { "cwd": "${workspaceFolder}" }, "problemMatcher": [], "group": "test"
+    },
+    {
+      "label": "安装项目依赖（首次使用）",
+      "type": "shell", "command": "npm.cmd ci",
+      "options": { "cwd": "${workspaceFolder}" }, "problemMatcher": []
+    }
+  ]
+}
